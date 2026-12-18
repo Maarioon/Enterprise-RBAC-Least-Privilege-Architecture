@@ -15,7 +15,7 @@ provider "aws" {
   default_tags {
     tags = {
       ManagedBy = "terraform"
-      Repo      = "iam-rbac-least-privilege"
+      Repo      = "Enterprise-RBAC-Least-Privilege-Architecture"
     }
   }
 }

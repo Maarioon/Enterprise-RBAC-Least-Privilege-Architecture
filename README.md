@@ -1,4 +1,4 @@
-# iam-rbac-least-privilege
+# Enterprise-RBAC-Least-Privilege-Architecture
 
 Group-based RBAC for our AWS accounts, managed as code. Access is granted to **groups**, never to individual users. Resource-level scoping uses the `Environment` tag and the corporate egress range, and developers are fenced in by a **permission boundary** so they cannot grant themselves more than they were given.
 
@@ -12,7 +12,7 @@ Group-based RBAC for our AWS accounts, managed as code. Access is granted to **g
 | `Database-Admins` | Operate RDS | Modify/reboot/snapshot only on `Environment` in `dev`, `stage`; no delete in `prod` |
 | `Security-Auditors` | Read-only review | AWS-managed `SecurityAudit` + `ViewOnlyAccess` |
 | `Billing-Analysts` | Cost reporting | Cost Explorer, Budgets, CUR read |
-| `cloud-engineers` | Platform team | Managed outside this repo (break-glass path: see `jit-privileged-access`) |
+| `cloud-engineers` | Platform team | Managed outside this repo (break-glass path: see `PAM-Just-in-Time-Elevation`) |
 
 Full matrix: [docs/permission-matrix.md](docs/permission-matrix.md).
 
