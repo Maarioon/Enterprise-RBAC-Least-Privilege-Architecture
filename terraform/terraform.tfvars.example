@@ -1,0 +1,4 @@
+users = {
+  "terso"  = { groups = ["Developers-Group"] }
+  "k8-dba" = { groups = ["Database-Admins"] }
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "name": "developer cannot create IAM users",
+    "action": "iam:CreateUser",
+    "resource": "arn:aws:iam::{account}:user/backdoor",
+    "mfa": true,
+    "expect": "denied"
+  },
+  {
+    "name": "developer cannot attach AdministratorAccess to self",
+    "action": "iam:AttachUserPolicy",
+    "resource": "arn:aws:iam::{account}:user/{user}",
+    "mfa": true,
+    "expect": "denied"
+  },
+  {
+    "name": "developer can describe instances",
+    "action": "ec2:DescribeInstances",
+    "resource": "*",
+    "mfa": true,
+    "expect": "allowed"
+  },
+  {
+    "name": "developer without MFA cannot describe instances",
+    "action": "ec2:DescribeInstances",
+    "resource": "*",
+    "mfa": false,
+    "expect": "denied"
+  },
+  {
+    "name": "developer cannot delete RDS instance",
+    "action": "rds:DeleteDBInstance",
+    "resource": "*",
+    "mfa": true,
+    "expect": "denied"
+  },
+  {
+    "name": "developer cannot read billing data",
+    "action": "ce:GetCostAndUsage",
+    "resource": "*",
+    "mfa": true,
+    "expect": "denied"
+  }
+]

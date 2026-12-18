@@ -1,0 +1,38 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DescribeRds",
+      "Effect": "Allow",
+      "Action": ["rds:Describe*", "rds:ListTagsForResource"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "OperateNonProdDatabases",
+      "Effect": "Allow",
+      "Action": [
+        "rds:ModifyDBInstance",
+        "rds:RebootDBInstance",
+        "rds:CreateDBSnapshot",
+        "rds:RestoreDBInstanceFromDBSnapshot"
+      ],
+      "Resource": ["arn:aws:rds:*:*:db:*", "arn:aws:rds:*:*:snapshot:*"],
+      "Condition": {
+        "StringEquals": {
+          "aws:ResourceTag/Environment": ["dev", "stage"]
+        }
+      }
+    },
+    {
+      "Sid": "NeverDeleteProd",
+      "Effect": "Deny",
+      "Action": ["rds:DeleteDBInstance", "rds:DeleteDBCluster"],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:ResourceTag/Environment": "prod"
+        }
+      }
+    }
+  ]
+}
