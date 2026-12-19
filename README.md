@@ -1,5 +1,7 @@
 # Enterprise-RBAC-Least-Privilege-Architecture
 
+> **New here? Start with the [step-by-step guide](docs/STEP-BY-STEP.md).** It walks through prerequisites, setup, building each component, deploying, verifying, troubleshooting and adapting the project to your own.
+
 Group-based RBAC for our AWS accounts, managed as code. Access is granted to **groups**, never to individual users. Resource-level scoping uses the `Environment` tag and the corporate egress range, and developers are fenced in by a **permission boundary** so they cannot grant themselves more than they were given.
 
 ![Architecture](docs/architecture.svg)
